@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BETFREE216</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#151515;padding:20px;
+ border-bottom:2px solid #c9a23f;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:25px;font-weight:bold;color:#e8bd53}
+.balance{
+ background:#242018;padding:12px;
+ border-radius:12px;color:#ffd66b;
+}
+main{padding:20px;max-width:850px;margin:auto}
+h1{text-align:center;color:#f4cc68}
+.welcome{text-align:center;color:#aaa}
+.games{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:14px;margin-top:25px;
+}
+.game{
+ background:#191919;border:1px solid #554321;
+ border-radius:15px;padding:18px;text-align:center;
+}
+.game .emoji{font-size:42px}
+button{
+ background:linear-gradient(135deg,#f4d47b,#ad8126);
+ border:0;border-radius:9px;padding:12px 18px;
+ font-weight:bold;cursor:pointer;margin:6px;
+}
+button:disabled{opacity:.5}
+.panel{
+ background:#171717;border:1px solid #554321;
+ border-radius:15px;padding:20px;margin-top:22px;
+ text-align:center;
+}
+#result{font-size:23px;color:#f5ce6d;margin:18px}
+input{
+ width:100%;padding:13px;border-radius:8px;
+ border:1px solid #80652f;background:#090909;
+ color:white;margin:10px 0;
+}
+footer{text-align:center;color:#777;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">BETFREE216</div>
+ <div class="balance">
+  ⭐ <span id="coins">1000</span> POINTS
+ </div>
+</header>
+
+<main>
+ <h1>WELCOME TO BETFREE216</h1>
+ <p class="welcome">عالم الألعاب والترفيه 🎰</p>
+
+ <section class="games">
+  <div class="game">
+   <div class="emoji">🎰</div>
+   <h3>Lucky Slots</h3>
+   <p>جرّب حظك بالنقاط الافتراضية</p>
+   <button onclick="showGame('slots')">PLAY</button>
+  </div>
+
+  <div class="game">
+   <div class="emoji">🎲</div>
+   <h3>Lucky Dice</h3>
+   <p>ارمِ النرد واكتشف النتيجة</p>
+   <button onclick="showGame('dice')">PLAY</button>
+  </div>
+
+  <div class="game">
+   <div class="emoji">🎡</div>
+   <h3>Roulette</h3>
+   <p>عجلة الحظ التجريبية</p>
+   <button onclick="showGame('roulette')">PLAY</button>
+  </div>
+
+  <div class="game">
+   <div class="emoji">🃏</div>
+   <h3>Blackjack</h3>
+   <p>لعبة الورق التجريبية</p>
+   <button onclick="showGame('blackjack')">PLAY</button>
+  </div>
+ </section>
+
+ <div class="panel" id="playArea">
+  <h2>🎮 اختر لعبتك</h2>
+  <p>استمتع بألعاب BETFREE216</p>
+ </div>
+
+ <div class="panel">
+  <h3>🏆 YOUR PROFILE</h3>
+  <p>رصيدك الافتراضي:</p>
+  <h2 id="profileCoins">1000 POINTS</h2>
+  <button onclick="resetCoins()">RESET DEMO POINTS</button>
+ </div>
+</main>
+
+<footer>
+ BETFREE216 © 2026
+ <p>لأغراض الترفيه والتجربة فقط — لا توجد أموال حقيقية.</p>
+</footer>
+
+<script>
+let coins=1000;
+
+function update(){
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("profileCoins").textContent=coins+" POINTS";
+}
+
+function showGame(game){
+ let area=document.getElementById("playArea");
+ let html="";
+
+ if(game==="slots"){
+ html=`
+ <h2>🎰 LUCKY SLOTS</h2>
+ <div id="result">🍒 | ⭐ | 🍋</div>
+ <button onclick="playSlots()">SPIN</button>`;
+ }
+
+ if(game==="dice"){
+ html=`
+ <h2>🎲 LUCKY DICE</h2>
+ <div id="result">🎲 ?</div>
+ <button onclick="playDice()">ROLL</button>`;
+ }
+
+ if(game==="roulette"){
+ html=`
+ <h2>🎡 ROULETTE</h2>
+ <div id="result">🎡 ?</div>
+ <button onclick="playRoulette()">SPIN WHEEL</button>`;
+ }
+
+ if(game==="blackjack"){
+ html=`
+ <h2>🃏 BLACKJACK DEMO</h2>
+ <div id="result">🂠 🂠</div>
+ <button onclick="playBlackjack()">DRAW CARDS</button>`;
+ }
+
+ area.innerHTML=html;
+}
+
+function playSlots(){
+ if(coins<10){alert("رصيدك غير كافٍ");return}
+ coins-=10;
+ let symbols=["🍒","⭐","🍋","💎","🔔"];
+ let a=symbols[Math.floor(Math.random()*5)];
+ let b=symbols[Math.floor(Math.random()*5)];
+ let c=symbols[Math.floor(Math.random()*5)];
+ let win=(a===b&&b===c);
+ if(win)coins+=100;
+ document.getElementById("result").textContent=
+ a+" | "+b+" | "+c+(win?" 🎉 WIN +100":"");
+ update();
+}
+
+function playDice(){
+ if(coins<10){alert("رصيدك غير كافٍ");return}
+ coins-=10;
+ let n=Math.floor(Math.random()*6)+1;
+ if(n>=4)coins+=20;
+ document.getElementById("result").textContent=
+ "🎲 "+n+(n>=4?" — WIN! +20":" — TRY AGAIN");
+ update();
+}
+
+function playRoulette(){
+ if(coins<10){alert("رصيدك غير كافٍ");return}
+ coins-=10;
+ let n=Math.floor(Math.random()*37);
+ if(n===0)coins+=100;
+ document.getElementById("result").textContent=
+ "🎡 "+n+(n===0?" — WIN +100":" — TRY AGAIN");
+ update();
+}
+
+function playBlackjack(){
+ if(coins<10){alert("رصيدك غير كافٍ");return}
+ coins-=10;
+ let a=Math.floor(Math.random()*10)+1;
+ let b=Math.floor(Math.random()*10)+1;
+ let total=a+b;
+ if(total>15)coins+=20;
+ document.getElementById("result").textContent=
+ "🃏 "+a+" + "+b+" = "+total+
+ (total>15?" — WIN +20":" — TRY AGAIN");
+ update();
+}
+
+function resetCoins(){
+ coins=1000;
+ update();
+ alert("تم تجديد النقاط التجريبية!");
+}
+update();
+</script>
+</body>
+</html>
